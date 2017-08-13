@@ -14,8 +14,8 @@ npm install -g http-server
 Start a web server from a directory containing static website files
 Change to the directory containing your static web files (e.g. html, javascript, css etc) in the command line window, e.g:
 cd \projects\angular-registration-login-example
-Start the server with this command:
 
+Start the server with this command:
 http-server
 You should see something like the following:
 
@@ -54,43 +54,43 @@ exports.config = {
 }
 
 8) Create spec.js
-describe('Test User Registration and Login', function() {
-    beforeEach(function() {
-        browser.get('http://localhost:8080/#!/register');
-    });
+**describe('Test User Registration and Login', function() {**
+    **beforeEach(function() {**
+        **browser.get('http://localhost:8080/#!/register');**
+    **});**
 
-     var randVal = Date.now()
+    **var randVal = Date.now()**
 
-    it('user registration success', function(){
-        element(by.model('vm.user.firstName')).sendKeys('firstname' + randVal);
-        element(by.model('vm.user.lastName')).sendKeys('lastname' + randVal);
-        element(by.model('vm.user.username')).sendKeys('test123');
-        element(by.model('vm.user.password')).sendKeys('123456');
+    **it('user registration success', function(){**
+        **element(by.model('vm.user.firstName')).sendKeys('firstname' + randVal);**
+        **element(by.model('vm.user.lastName')).sendKeys('lastname' + randVal);**
+        **element(by.model('vm.user.username')).sendKeys('test123');**
+        **element(by.model('vm.user.password')).sendKeys('123456');**
 
-        element(by.className('btn btn-primary')).click();
+        **element(by.className('btn btn-primary')).click();**
 
-        browser.getCurrentUrl().then(function(url) {
-            expect(url).toEqual('http://localhost:8080/#!/login');     
-        });
+        **browser.getCurrentUrl().then(function(url) {**
+            **expect(url).toEqual('http://localhost:8080/#!/login');     **
+        **});**
 
-        element(by.model('vm.username')).sendKeys('test123');
-        element(by.model('vm.password')).sendKeys('123456');
+        **element(by.model('vm.username')).sendKeys('test123');**
+        **element(by.model('vm.password')).sendKeys('123456');**
 
-        element(by.className('btn btn-primary')).click();
+        **element(by.className('btn btn-primary')).click();**
 
-        browser.getCurrentUrl().then(function(url) {
-            expect(url).toEqual('http://localhost:8080/#!/');     
-        });
+        **browser.getCurrentUrl().then(function(url) {**
+            **expect(url).toEqual('http://localhost:8080/#!/');     **
+        **});**
 
-        element(by.className('btn btn-primary')).click();
+        **element(by.className('btn btn-primary')).click();**
 
-	 browser.getCurrentUrl().then(function(url) {
-            expect(url).toEqual('http://localhost:8080/#!/login');     
-        });
+	 **browser.getCurrentUrl().then(function(url) {**
+            **expect(url).toEqual('http://localhost:8080/#!/login');     **
+        **});**
 
-    });
+    **});**
 
-});
+**});**
 
 
 9) Then, open command prompt and type protractor conf.js
