@@ -46,51 +46,54 @@ webdriver-manager start
 This will start up a Selenium Server and will output a bunch of info logs. Your Protractor test will send requests to this server to control a local browser. You can see information about the status of the server at http://localhost:4444/wd/hub.
 
 7) Create conf.js 
-// conf.js
-exports.config = {
-  framework: 'jasmine',
-  seleniumAddress: 'http://localhost:4444/wd/hub',
-  specs: ['spec.js']
-}
+`// conf.js`
+`exports.config = {`
+  `framework: 'jasmine',`
+  `seleniumAddress: 'http://localhost:4444/wd/hub',`
+  `specs: ['spec.js']`
+`}`
 
 8) Create spec.js
-**describe('Test User Registration and Login', function() {**
-    **beforeEach(function() {**
-        **browser.get('http://localhost:8080/#!/register');**
-    **});**
+`describe('Test User Registration and Login', function() {`
+    `beforeEach(function() {`
+        `browser.get('http://localhost:8080/#!/register');`
+    `});`
 
-    **var randVal = Date.now()**
+     `var randVal = Date.now()`
 
-    **it('user registration success', function(){**
-        **element(by.model('vm.user.firstName')).sendKeys('firstname' + randVal);**
-        **element(by.model('vm.user.lastName')).sendKeys('lastname' + randVal);**
-        **element(by.model('vm.user.username')).sendKeys('test123');**
-        **element(by.model('vm.user.password')).sendKeys('123456');**
+    `it('user registration success', function(){`
+        `element(by.model('vm.user.firstName')).sendKeys('firstname' + randVal);`
+        `element(by.model('vm.user.lastName')).sendKeys('lastname' + randVal);`
+        `element(by.model('vm.user.username')).sendKeys('test123');`
+        `element(by.model('vm.user.password')).sendKeys('123456');`
 
-        **element(by.className('btn btn-primary')).click();**
+        `element(by.className('btn btn-primary')).click();`
 
-        **browser.getCurrentUrl().then(function(url) {**
-            **expect(url).toEqual('http://localhost:8080/#!/login');     **
-        **});**
+        `browser.getCurrentUrl().then(function(url) {`
+            `expect(url).toEqual('http://localhost:8080/#!/login');     `
+        `});`
 
-        **element(by.model('vm.username')).sendKeys('test123');**
-        **element(by.model('vm.password')).sendKeys('123456');**
+        `element(by.model('vm.username')).sendKeys('test123');`
+        `element(by.model('vm.password')).sendKeys('123456');`
 
-        **element(by.className('btn btn-primary')).click();**
+        `element(by.className('btn btn-primary')).click();`
 
-        **browser.getCurrentUrl().then(function(url) {**
-            **expect(url).toEqual('http://localhost:8080/#!/');     **
-        **});**
+        `browser.getCurrentUrl().then(function(url) {`
+            `expect(url).toEqual('http://localhost:8080/#!/');     `
+        `});`
 
-        **element(by.className('btn btn-primary')).click();**
+        `element(by.className('btn btn-primary')).click();`
 
-	 **browser.getCurrentUrl().then(function(url) {**
-            **expect(url).toEqual('http://localhost:8080/#!/login');     **
-        **});**
+	 `browser.getCurrentUrl().then(function(url) {`
+            `expect(url).toEqual('http://localhost:8080/#!/login');     `
+        `});`
 
-    **});**
+    `});`
 
-**});**
+`});`
+
+
+
 
 
 9) Then, open command prompt and type protractor conf.js
